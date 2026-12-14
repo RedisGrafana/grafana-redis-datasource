@@ -157,5 +157,6 @@ func TestTMScanIntegrationWithSize(t *testing.T) {
 	}
 
 	require.NotEqual(t, "0", resp.Frames[1].Fields[0].At(0))
-	require.GreaterOrEqual(t, int64(11), resp.Frames[1].Fields[1].At(0))
+	// SCAN COUNT is a hint, Redis can return more keys, so only the lower bound is stable
+	require.GreaterOrEqual(t, resp.Frames[1].Fields[1].At(0), int64(8))
 }
